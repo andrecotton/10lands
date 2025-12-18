@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Ten Lands — Mini App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">10L</div>
+        <div class="title">
+          <h1>The Ten Lands</h1>
+          <p>Micro-app — shared expedition, calm RPG logic</p>
+        </div>
+      </div>
+      <div class="pillrow" id="topPills" style="display:none">
+        <div class="pill">XP <b id="pillXP">0</b></div>
+        <div class="pill">LV <b id="pillLV">1</b></div>
+        <div class="pill">Land <b id="pillLand">I</b></div>
+        <button class="btn small ghost" id="btnReset">Reset</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="screen" id="screenOnboarding">
+    <div class="card">
+      <div class="hd">
+        <div>
+          <h2>Enter the expedition</h2>
+          <p>Meaning first. Mechanics second. No guilt, no streaks, no drama.</p>
+        </div>
+      </div>
+      <div class="bd" id="onboardBody"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screenGame">
+    <div class="grid">
+      <div class="col">
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Expedition status</h2>
+              <p id="subStatus">Where you are, and what the terrain is doing.</p>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="kv">
+              <div class="k">Player</div><div class="v" id="kvPlayer">—</div>
+              <div class="k">Sidekick</div><div class="v" id="kvSidekick">—</div>
+              <div class="k">Current Land</div><div class="v" id="kvLand">—</div>
+              <div class="k">Land Start</div><div class="v" id="kvStart">—</div>
+              <div class="k">Days Crossed</div><div class="v" id="kvDays">—</div>
+              <div class="k">Weather Last Land</div><div class="v" id="kvWeather">—</div>
+              <div class="k">Consequences</div><div class="v" id="kvCons">—</div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="notice" id="landIntro"></div>
+            <div class="sep"></div>
+
+            <div class="row" style="justify-content:space-between">
+              <button class="btn primary" id="btnCheckpoint">Run Monday Checkpoint</button>
+              <button class="btn" id="btnExport">Export JSON</button>
+            </div>
+            <p class="mini" id="checkpointHint" style="margin:10px 0 0">
+              Checkpoint runs on Mondays and only after the land has lasted at least 7 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Map</h2>
+              <p>10 lands. Time-gated. No speedrunning your soul.</p>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="map">
+              <div class="mapgrid" id="mapGrid"></div>
+            </div>
+            <p class="mini" style="margin:10px 2px 0">
+              Dot color = last outcome: green (clear), amber (rough), red (storm), gray (not reached).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Current Land</h2>
+              <p id="landTitleSub">A calm weekly focus with repeatable side quests.</p>
+            </div>
+            <span class="badge">Week XP <span id="weekXP">0</span> / <span id="weekMin">—</span></span>
+          </div>
+          <div class="bd">
+            <div class="hero" id="hero">
+              <img id="bgImg" alt="Land background" />
+              <img id="weatherImg" class="weather" alt="Weather overlay" />
+              <div class="charrow">
+                <img id="charPlayer" class="char" alt="Player sprite" />
+                <img id="charSidekick" class="char" alt="Sidekick sprite" />
+              </div>
+              <div class="heroLabel" id="heroLabel"></div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="stats" id="statsBox"></div>
+            <div class="sep"></div>
+            <div class="notice" id="xpNotice"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <div>
+              <h2>Weekly Quests</h2>
+              <p>Main Quest guides focus. It’s never mandatory.</p>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="quest">
+              <div>
+                <h3 id="mainQuestTitle">—</h3>
+                <p id="mainQuestDesc">—</p>
+                <div class="qmeta">
+                  <span class="tag">Main Quest</span>
+                  <span class="tag">+50 XP once</span>
+                </div>
+              </div>
+              <div class="col" style="align-items:flex-end">
+                <label class="badge" style="cursor:pointer">
+                  <input type="checkbox" id="chkMain" style="transform:scale(1.2); margin-right:8px" />
+                  Done
+                </label>
+                <span class="mini" id="mainQuestHint"></span>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="row" style="justify-content:space-between">
+              <div class="tabs" id="tabs"></div>
+              <div class="badge" title="Presence Bonus is awarded once per day when you log at least one Side Quest.">
+                Presence +5 <span id="presenceState" style="margin-left:6px">—</span>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="stack" id="questList"></div>
+            <p class="mini" style="margin:12px 2px 0">
+              Side Quests are repeatable. Complete them anytime to earn XP.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      Tip: Keep this simple. If the app starts feeling like admin work, we’ve betrayed the mountain.
+    </footer>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
